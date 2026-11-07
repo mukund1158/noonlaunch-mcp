@@ -149,7 +149,7 @@
     {
       "name": "submit-product",
       "title": "Submit Product",
-      "description": "Submit a product to Noonlaunch. Nothing is published by this call. It returns a claim link to give the person straight away, and for free launches the badge snippet to install. Call check_product first.",
+      "description": "Submit a product to Noonlaunch. Nothing is published by this call. It returns a claim link to give the person straight away. Free launches are reviewed by an admin; nothing needs installing. Call check_product first.",
       "inputSchema": {
         "properties": {
           "website_url": {
@@ -201,7 +201,7 @@
     {
       "name": "verify-badge",
       "title": "Verify Badge",
-      "description": "Check that the Noonlaunch badge is installed on the product site and publish the listing if it is. Only for free launches, and only after the person has deployed the change. Paid listings are published by payment instead, so use check_status for those.",
+      "description": "No longer needed: the Noonlaunch badge is optional and free launches are reviewed by an admin. This returns the listing status. Use check_status instead.",
       "inputSchema": {
         "properties": {
           "submission_token": {
@@ -241,7 +241,7 @@
     {
       "name": "report-badge-problem",
       "title": "Report Badge Problem",
-      "description": "Report that the badge check is wrong: the badge is installed and visible but we cannot find it. Only use this after verify_badge has failed twice and you have confirmed the badge really is live on the page. A person reviews it within 24 hours.",
+      "description": "No longer needed: the Noonlaunch badge is optional, so there is no badge check to report. Use check_status to follow a listing.",
       "inputSchema": {
         "properties": {
           "submission_token": {

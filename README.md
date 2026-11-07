@@ -27,9 +27,9 @@ This repository holds the public listing files for the hosted server (`server.js
 | `get-plans` | What launching costs and what each plan includes | Read |
 | `check-product` | Whether a site can be submitted, plus its plans, categories and launch weeks | Read |
 | `submit-product` | Submit a product. Nothing is published until the maker opens a private claim link | Write |
-| `verify-badge` | Check the Noonlaunch badge is live on the site and publish a free launch | Write |
+| `verify-badge` | No longer needed: the badge is optional. Returns the listing status; use `check-status` instead | Write |
 | `check-status` | Where a submission stands: claimed, paid, verified, published | Read |
-| `report-badge-problem` | Ask a person to review a badge check that keeps failing | Write |
+| `report-badge-problem` | No longer needed: there is no badge check to report. Use `check-status` instead | Write |
 
 Every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `openWorldHint` annotations. No tool deletes anything.
 
@@ -38,7 +38,12 @@ Every tool carries `readOnlyHint`, `destructiveHint`, `idempotentHint` and `open
 1. Your agent asks for your live website URL (never localhost) and calls `check-product`.
 2. It drafts the name, tagline and description, shows them to you, and asks which plan you want.
 3. `submit-product` returns a private, single-use claim link. You open it and sign in with Google to confirm the listing. Nothing goes public before that.
-4. Free launches: the agent adds the badge to your footer, you deploy, and `verify-badge` publishes the listing. Paid launches are published by the payment provider, and the agent can only report what `check-status` says.
+4. Free launches: an admin reviews the listing and puts it on the board for its launch week. The link is nofollow, and turns dofollow for good if the launch finishes in its week's top 3.
+5. Paid launches are published by the payment provider, with a dofollow link from day one. The agent follows either kind with `check-status`.
+
+The Noonlaunch badge is optional. `submit-product` returns a badge snippet for free launches, and your agent offers it only if you want your own visitors to come and vote. It never adds it without asking.
+
+`verify-badge` and `report-badge-problem` stay available so older agent setups keep working, but neither affects approval any more.
 
 ## Connect
 
