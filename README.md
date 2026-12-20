@@ -4,6 +4,8 @@
 
 # Noonlaunch MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mukund1158-noonlaunch-mcp-37f80bd1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mukund1158-noonlaunch-mcp-37f80bd1)
+
 Launch your product on [Noonlaunch](https://noonlaunch.com) without leaving your editor, and let your agent browse the Noonlaunch directory, the weekly launch winners and a curated list of 333 places to launch a startup.
 
 Noonlaunch is a product launch platform and directory. Makers launch products, the community votes, and the top 3 each week win a badge and a dofollow backlink.
